@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Two-language Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        khmer: ['Khmer OS System', 'Khmer OS', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer base {
+            .khmer-text {
+                font-family: 'Khmer OS System', 'Khmer OS', sans-serif;
+            }
+        }
+    </style>
+</head>
+<body class="w-full min-h-screen bg-gradient-to-br from-blue-50 to-cyan-100">
+    <!-- Header -->
+    <header class="bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <h1 class="text-xl font-bold text-gray-900">Dashboard</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="#" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-user"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="w-full mx-auto px-4 py-12">
+        <!-- Hero -->
+        <div class="bg-white/80 backdrop-blur-sm rounded-xl p-6 mb-8 shadow-md flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div>
+                <h1 class="text-3xl md:text-4xl font-extrabold text-slate-800">Two-language Dashboard</h1>
+                <p class="mt-1 text-slate-600">Khmer (left) and English (right) — beautiful synchronized cards for quick reading and actions.</p>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="#" class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-md shadow">
+                    <i class="fas fa-language"></i>
+                    Khmer Page
+                </a>
+                <a href="#" class="inline-flex items-center gap-2 bg-slate-700 hover:bg-slate-800 text-white px-4 py-2 rounded-md shadow">
+                    <i class="fas fa-globe"></i>
+                    English Page
+                </a>
+            </div>
+        </div>
+
+        <!-- Two-column cards -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Khmer card -->
+            <div class="rounded-xl bg-white shadow-lg ring-1 ring-slate-100 overflow-hidden flex flex-col h-full">
+                <div class="flex items-center justify-between px-6 py-4 border-b">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-amber-400 text-white flex items-center justify-center text-lg font-bold">ខ</div>
+                        <div>
+                            <h2 class="text-lg font-semibold">ខ្មែរ</h2>
+                            <p class="text-sm text-slate-500">Khmer Unicode content (left)</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="copyToClipboard('kh')" class="inline-flex items-center gap-2 px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-white rounded-md text-sm shadow-sm">
+                            <i class="fas fa-copy"></i>
+                            <span id="copy-kh-text">Copy</span>
+                        </button>
+                        <a href="#" class="inline-flex items-center gap-2 px-3 py-1.5 border border-slate-200 rounded-md text-sm hover:bg-slate-50">
+                            <i class="fas fa-arrow-right"></i>
+                            Open
+                        </a>
+                    </div>
+                </div>
+
+                <div class="p-6 flex-1 overflow-y-auto">
+                    <div class="space-y-4 khmer-text text-slate-700 leading-relaxed">
+                        <div class="bg-amber-50 border-l-4 border-amber-300 rounded-md p-4">
+                            <p class="font-semibold text-amber-700 mb-1">Paragraph 1</p>
+                            <p>ស្វាគមន៍ទៅកាន់ទំព័រមេន</p>
+                        </div>
+                        <div class="bg-amber-50 border-l-4 border-amber-300 rounded-md p-4">
+                            <p class="font-semibold text-amber-700 mb-1">Paragraph 2</p>
+                            <p>ការណែនាំ:</p>
+                        </div>
+                        <div class="bg-amber-50 border-l-4 border-amber-300 rounded-md p-4">
+                            <p class="font-semibold text-amber-700 mb-1">Paragraph 3</p>
+                            <p>នេះជាឧទាហរណ៍នៃអត្ថបទជាភាសាខ្មែរ។ វាអាចត្រូវបានបន្ថែមឬកែប្រែដើម្បីសម្របខ្លួននឹងមាតិការបស់អ្នក។</p>
+                        </div>
+                        <div class="bg-amber-50 border-l-4 border-amber-300 rounded-md p-4">
+                            <p class="font-semibold text-amber-700 mb-1">Paragraph 4</p>
+                            <p>ទំនាក់ទំនង: support@example.com</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- English card -->
+            <div class="rounded-xl bg-white shadow-lg ring-1 ring-slate-100 overflow-hidden flex flex-col h-full">
+                <div class="flex items-center justify-between px-6 py-4 border-b">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-indigo-500 text-white flex items-center justify-center text-lg font-bold">EN</div>
+                        <div>
+                            <h2 class="text-lg font-semibold">English</h2>
+                            <p class="text-sm text-slate-500">English translation / content (right)</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="copyToClipboard('en')" class="inline-flex items-center gap-2 px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-md text-sm shadow-sm">
+                            <i class="fas fa-copy"></i>
+                            <span id="copy-en-text">Copy</span>
+                        </button>
+                        <a href="#" class="inline-flex items-center gap-2 px-3 py-1.5 border border-slate-200 rounded-md text-sm hover:bg-slate-50">
+                            <i class="fas fa-arrow-right"></i>
+                            Open
+                        </a>
+                    </div>
+                </div>
+
+                <div class="p-6 flex-1 overflow-y-auto">
+                    <div class="space-y-4 text-slate-700 leading-relaxed">
+                        <div class="bg-slate-50 border-l-4 border-slate-200 rounded-md p-4">
+                            <p class="font-semibold text-slate-700 mb-1">Paragraph 1</p>
+                            <p>Welcome to the Main Page</p>
+                        </div>
+                        <div class="bg-slate-50 border-l-4 border-slate-200 rounded-md p-4">
+                            <p class="font-semibold text-slate-700 mb-1">Paragraph 2</p>
+                            <p>Introduction:</p>
+                        </div>
+                        <div class="bg-slate-50 border-l-4 border-slate-200 rounded-md p-4">
+                            <p class="font-semibold text-slate-700 mb-1">Paragraph 3</p>
+                            <p>This is an example of English content. You can extend or edit these cards to match your real content.</p>
+                        </div>
+                        <div class="bg-slate-50 border-l-4 border-slate-200 rounded-md p-4">
+                            <p class="font-semibold text-slate-700 mb-1">Paragraph 4</p>
+                            <p>Contact: support@example.com</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer actions -->
+        <div class="mt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+            <p class="text-sm text-slate-600">Tip: Use the Copy button to quickly copy the whole language content.</p>
+            <div class="flex items-center gap-3">
+                <a href="#" class="inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded-md shadow">Open Khmer</a>
+                <a href="#" class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-md shadow">Open English</a>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="mt-12 pt-8 border-t border-slate-200">
+            <div class="text-center text-slate-600">
+                <p>© 2023 Two-language Dashboard. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        function copyToClipboard(lang) {
+            let text = '';
+            if (lang === 'kh') {
+                const khmerElements = document.querySelectorAll('.khmer-text p:not(.font-semibold)');
+                text = Array.from(khmerElements).map(el => el.textContent).join('\n\n');
+                navigator.clipboard.writeText(text);
+                document.getElementById('copy-kh-text').textContent = 'Copied';
+                setTimeout(() => {
+                    document.getElementById('copy-kh-text').textContent = 'Copy';
+                }, 2000);
+            } else {
+                const englishElements = document.querySelectorAll('.text-slate-700 p:not(.font-semibold)');
+                text = Array.from(englishElements).map(el => el.textContent).join('\n\n');
+                navigator.clipboard.writeText(text);
+                document.getElementById('copy-en-text').textContent = 'Copied';
+                setTimeout(() => {
+                    document.getElementById('copy-en-text').textContent = 'Copy';
+                }, 2000);
+            }
+        }
+    </script>
+</body>
+</html>
